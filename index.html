@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Query for Auditors - Complete Training</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #1a365d; --secondary: #2c5282; --accent: #ed8936; --accent-light: #fbd38d; --success: #38a169; --danger: #e53e3e; --bg-dark: #0f172a; --bg-light: #f8fafc; --text-dark: #1e293b; --text-light: #64748b; --code-bg: #1e293b; --border: #e2e8f0; --powerquery: #0078d4; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'IBM Plex Sans', sans-serif; background: var(--bg-light); color: var(--text-dark); line-height: 1.7; }
+        .slide-container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .slide { background: white; border-radius: 16px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); padding: 48px 56px; margin-bottom: 40px; page-break-inside: avoid; border: 1px solid var(--border); position: relative; overflow: hidden; }
+        .slide::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--powerquery), var(--accent)); }
+        .title-slide { background: linear-gradient(135deg, var(--powerquery) 0%, var(--secondary) 100%); color: white; text-align: center; padding: 80px 56px; min-height: 500px; display: flex; flex-direction: column; justify-content: center; }
+        .title-slide::before { display: none; }
+        .title-slide h1 { font-family: 'Playfair Display', serif; font-size: 3.2rem; font-weight: 800; margin-bottom: 24px; line-height: 1.2; }
+        .title-slide .subtitle { font-size: 1.4rem; opacity: 0.9; margin-bottom: 40px; }
+        .title-slide .workbook-info { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 24px; margin-top: 32px; }
+        .title-slide .workbook-info h3 { font-size: 1.1rem; margin-bottom: 12px; color: var(--accent-light); }
+        .section-slide { background: var(--bg-dark); color: white; text-align: center; padding: 60px 56px; }
+        .section-slide::before { background: var(--powerquery); }
+        .section-slide h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 16px; }
+        .section-slide .section-number { font-size: 4rem; font-weight: 700; color: var(--powerquery); opacity: 0.3; position: absolute; right: 56px; top: 40px; }
+        h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--primary); margin-bottom: 24px; }
+        h3 { font-size: 1.25rem; color: var(--secondary); margin: 28px 0 14px; font-weight: 600; }
+        h4 { font-size: 1.05rem; color: var(--primary); margin: 20px 0 10px; font-weight: 600; }
+        p { margin-bottom: 12px; }
+        .formula-box { background: var(--code-bg); color: #e2e8f0; font-family: 'IBM Plex Mono', monospace; padding: 18px 22px; border-radius: 10px; margin: 16px 0; font-size: 0.92rem; overflow-x: auto; border-left: 4px solid var(--powerquery); }
+        .formula-box .syntax { color: var(--accent-light); font-weight: 500; display: block; margin-bottom: 8px; }
+        .formula-box .example { color: #68d391; display: block; margin-top: 6px; }
+        .formula-box .result { color: #63b3ed; display: block; margin-top: 4px; font-style: italic; }
+        .data-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.88rem; }
+        .data-table th { background: var(--primary); color: white; padding: 12px 14px; text-align: left; font-weight: 600; }
+        .data-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); }
+        .data-table tr:hover { background: #f1f5f9; }
+        .data-table tr:nth-child(even) { background: #f8fafc; }
+        .audit-scenario { background: linear-gradient(135deg, #fff5f5, #fed7d7); border-left: 4px solid var(--danger); border-radius: 0 10px 10px 0; padding: 18px 22px; margin: 18px 0; }
+        .audit-scenario h4 { color: var(--danger); margin-top: 0; margin-bottom: 10px; }
+        .audit-scenario h4::before { content: '🔍 '; }
+        .tip-box { background: linear-gradient(135deg, #fffbeb, #fef3c7); border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 16px 0; }
+        .tip-box h4 { color: #d97706; margin-top: 0; margin-bottom: 8px; }
+        .tip-box h4::before { content: '💡 '; }
+        .function-box { background: linear-gradient(135deg, #f0fff4, #c6f6d5); border: 2px solid var(--success); border-radius: 10px; padding: 20px 24px; margin: 20px 0; }
+        .function-box h4 { color: var(--success); margin-top: 0; font-size: 1.1rem; }
+        .function-box .purpose { background: white; padding: 12px 16px; border-radius: 6px; margin: 12px 0; border-left: 3px solid var(--success); }
+        .example-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 18px 22px; margin: 16px 0; }
+        .example-box h5 { color: var(--secondary); margin: 0 0 12px 0; font-size: 1rem; }
+        .example-box .scenario { color: var(--text-light); font-style: italic; margin-bottom: 10px; }
+        .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; margin: 22px 0; }
+        .formula-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 18px; }
+        .formula-card h4 { margin-top: 0; color: var(--primary); border-bottom: 2px solid var(--powerquery); padding-bottom: 8px; }
+        .formula-card code { font-family: 'IBM Plex Mono', monospace; background: var(--code-bg); color: var(--accent-light); padding: 3px 7px; border-radius: 4px; font-size: 0.82rem; }
+        .formula-card .purpose { font-size: 0.9rem; color: var(--text-light); margin: 8px 0; }
+        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin: 22px 0; }
+        @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+        .steps { counter-reset: step; list-style: none; padding: 0; }
+        .steps li { counter-increment: step; padding: 14px 14px 14px 52px; position: relative; margin-bottom: 12px; background: #f8fafc; border-radius: 8px; }
+        .steps li::before { content: counter(step); position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 26px; height: 26px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.85rem; }
+        kbd { background: linear-gradient(180deg, #f8fafc, #e2e8f0); border: 1px solid #cbd5e1; border-radius: 4px; padding: 3px 7px; font-family: 'IBM Plex Mono', monospace; font-size: 0.82rem; box-shadow: 0 2px 0 #94a3b8; }
+        .nav-toc { background: white; border-radius: 16px; padding: 28px; margin-bottom: 36px; box-shadow: 0 4px 24px rgba(0,0,0,0.08); }
+        .nav-toc h3 { color: var(--primary); margin-top: 0; font-family: 'Playfair Display', serif; }
+        .nav-toc ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+        .nav-toc li { padding: 10px 14px; background: #f8fafc; border-radius: 6px; border-left: 3px solid var(--powerquery); font-weight: 500; font-size: 0.9rem; }
+        .nav-toc a { color: var(--text-dark); text-decoration: none; }
+        code { font-family: 'IBM Plex Mono', monospace; background: #e2e8f0; padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+        .workbook-ref { background: linear-gradient(135deg, #ebf8ff, #bee3f8); border: 1px solid #90cdf4; border-radius: 8px; padding: 14px 18px; margin: 14px 0; font-size: 0.9rem; }
+        .workbook-ref strong { color: #2b6cb0; }
+        .workbook-ref .columns { margin-top: 8px; font-size: 0.85rem; color: #4a5568; }
+        .warning-box { background: linear-gradient(135deg, #fff5f5, #feb2b2); border-left: 4px solid #c53030; border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 16px 0; }
+        .warning-box h4 { color: #c53030; margin-top: 0; }
+        .warning-box h4::before { content: '⚠️ '; }
+        .result-highlight { background: #fefcbf; padding: 2px 6px; border-radius: 3px; font-weight: 600; }
+        .exercise-box { background: linear-gradient(135deg, #e6fffa, #b2f5ea); border: 2px solid var(--success); border-radius: 10px; padding: 20px 24px; margin: 22px 0; }
+        .exercise-box h4 { color: var(--success); margin-top: 0; margin-bottom: 12px; }
+        .exercise-box h4::before { content: '📝 '; }
+        .exercise-box .prompt { font-weight: 500; margin-bottom: 12px; }
+        .exercise-box .hint { background: rgba(255,255,255,0.7); padding: 10px 14px; border-radius: 6px; margin-top: 12px; font-size: 0.9rem; color: #4a5568; border-left: 3px solid var(--success); }
+        .m-code { font-family: 'IBM Plex Mono', monospace; color: var(--powerquery); font-weight: 500; }
+        .powerquery-step { background: linear-gradient(135deg, #f0f5ff, #dbeafe); border-left: 4px solid var(--powerquery); border-radius: 0 10px 10px 0; padding: 16px 20px; margin: 16px 0; }
+        .powerquery-step h4 { color: var(--powerquery); margin-top: 0; }
+        .powerquery-step h4::before { content: '⚡ '; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+        .comparison-table th { background: var(--powerquery); color: white; padding: 12px; text-align: center; }
+        .comparison-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+        .comparison-table .better { background: #f0fff4; }
+        .comparison-table .worse { background: #fff5f5; }
+        @media print { .slide { page-break-inside: avoid; box-shadow: none; border: 1px solid #ddd; } .section-slide { page-break-before: always; } }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+
+<!-- Title Slide -->
+<div class="slide title-slide">
+    <h1>Power Query for Auditors</h1>
+    <p class="subtitle">Transform, Clean, and Analyze Audit Data with ETL Automation</p>
+    <div class="workbook-info">
+        <h3>📊 Using Same Dataset: Audit_Training_Excel_Full_Workbook.xlsx</h3>
+        <p><strong>Sheets:</strong> General_Ledger (2,000 transactions) • Chart_of_Accounts (8 accounts) • Departments (4) • Vendors (5) • Students (300) • Payment_Methods (4) • Audit_Parameters</p>
+        <p style="margin-top: 12px;"><strong>Key Columns in General_Ledger:</strong> tx_id, date, account, description, department, debit, credit, fraud_flag, reference, posting_date, payment_method, entered_by_email, vendor_name</p>
+    </div>
+</div>
+
+<!-- Table of Contents -->
+<div class="nav-toc">
+    <h3>📋 Power Query Training Modules</h3>
+    <ul>
+        <li><a href="#intro">01. Introduction to Power Query</a></li>
+        <li><a href="#getdata">02. Getting Data</a></li>
+        <li><a href="#transform">03. Basic Transformations</a></li>
+        <li><a href="#cleaning">04. Data Cleaning</a></li>
+        <li><a href="#combine">05. Combining Data</a></li>
+        <li><a href="#advanced">06. Advanced Transformations</a></li>
+        <li><a href="#parameters">07. Parameters & Functions</a></li>
+        <li><a href="#audit">08. Audit Applications</a></li>
+        <li><a href="#best">09. Best Practices</a></li>
+        <li><a href="#compare">10. Power Query vs Formulas</a></li>
+    </ul>
+</div>
+
+<!-- ==================== SECTION 1: INTRODUCTION ==================== -->
+<div class="slide section-slide" id="intro">
+    <span class="section-number">01</span>
+    <h2>Introduction to Power Query</h2>
+    <p>What is Power Query and Why Auditors Need It</p>
+</div>
+
+<div class="slide">
+    <h2>What is Power Query?</h2>
+    
+    <div class="two-col">
+        <div>
+            <h3>Power Query (Get & Transform)</h3>
+            <p><strong>ETL Tool:</strong> Extract, Transform, Load data</p>
+            <p><strong>Built into:</strong> Excel 2016+, Power BI, SSIS</p>
+            <p><strong>Language:</strong> M Language (M for "Data Mashup")</p>
+        </div>
+        <div>
+            <h3>Key Features for Auditors</h3>
+            <ul>
+                <li>Repeatable data cleaning</li>
+                <li>Handles large datasets (>1M rows)</li>
+                <li>Record of all transformations</li>
+                <li>Combine multiple sources</li>
+                <li>Automated refresh</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="audit-scenario">
+        <h4>Auditor's Pain Points Solved</h4>
+        <p><strong>Problem:</strong> Monthly report takes 2 hours to clean data manually<br>
+        <strong>Solution:</strong> Power Query automates it - refresh takes 30 seconds<br>
+        <strong>Audit Trail:</strong> Every transformation is documented in M code</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">List 3 manual data cleaning tasks you regularly perform in audit work that could be automated with Power Query.</p>
+        <div class="hint"><strong>Hint:</strong> Think about data imports, formatting, merging, filtering.</div>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Power Query Interface</h2>
+    
+    <h3>Accessing Power Query</h3>
+    <ol class="steps">
+        <li><strong>Excel:</strong> Data → Get Data → From File/Other Sources</li>
+        <li><strong>Power Query Editor:</strong> Where transformations happen</li>
+        <li><strong>Applied Steps:</strong> Right pane shows transformation history</li>
+        <li><strong>Formula Bar:</strong> Shows M code for selected step</li>
+    </ol>
+
+    <div class="powerquery-step">
+        <h4>Key Interface Elements</h4>
+        <p><strong>1. Ribbon:</strong> Transform, Add Column, View tabs<br>
+        <strong>2. Query Settings:</strong> Properties and Applied Steps<br>
+        <strong>3. Preview Pane:</strong> Live preview of transformations<br>
+        <strong>4. Formula Bar:</strong> M language code editor</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Open Power Query Editor with General_Ledger data. Identify these interface elements:</p>
+        <ol>
+            <li>Applied Steps pane</li>
+            <li>Formula Bar</li>
+            <li>Transform tab</li>
+            <li>Column headers</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ==================== SECTION 2: GETTING DATA ==================== -->
+<div class="slide section-slide" id="getdata">
+    <span class="section-number">02</span>
+    <h2>Getting Data into Power Query</h2>
+    <p>Import from Excel, CSV, Databases, Folders</p>
+</div>
+
+<div class="slide">
+    <h2>Importing Excel Files</h2>
+    
+    <h3>Steps to Import General_Ledger</h3>
+    <ol class="steps">
+        <li>Data → Get Data → From File → From Workbook</li>
+        <li>Select Audit_Training_Excel_Full_Workbook.xlsx</li>
+        <li>Navigator: Select General_Ledger sheet</li>
+        <li>Click "Transform Data" (not Load)</li>
+    </ol>
+
+    <div class="powerquery-step">
+        <h4>Important: Transform vs Load</h4>
+        <p><strong>Transform Data:</strong> Opens Power Query Editor for cleaning<br>
+        <strong>Load:</strong> Imports data directly without editing<br>
+        <strong>Always click "Transform Data" first for audit work!</strong></p>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Import with Specific Range</h5>
+        <p class="scenario">Scenario: Import only transactions from 2024 (rows 2-1001).</p>
+        <div class="formula-box">
+            <span class="syntax">In Navigator: Select General_Ledger → Transform Data</span>
+            <span class="example">Applied Steps: Source → Navigation → Promoted Headers</span>
+            <span class="result">First 1000 rows imported for transformation</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Import the Chart_of_Accounts sheet into Power Query. What differences do you notice compared to General_Ledger?</p>
+        <div class="hint"><strong>Hint:</strong> Look at data types, headers, number of rows.</div>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Importing from Multiple Sources</h2>
+    
+    <div class="formula-grid">
+        <div class="formula-card">
+            <h4>From Folder</h4>
+            <p class="purpose">Combine monthly CSV files</p>
+            <p>Data → Get Data → From File → From Folder</p>
+        </div>
+        <div class="formula-card">
+            <h4>From CSV</h4>
+            <p class="purpose">Bank statements, exports</p>
+            <p>Handles different delimiters, encodings</p>
+        </div>
+        <div class="formula-card">
+            <h4>From Database</h4>
+            <p class="purpose">SQL Server, Access</p>
+            <p>Direct query with SQL or table selection</p>
+        </div>
+        <div class="formula-card">
+            <h4>From Web</h4>
+            <p class="purpose">Exchange rates, APIs</p>
+            <p>Scrape tables from web pages</p>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Combine Monthly GL Files</h5>
+        <p class="scenario">Scenario: You have 12 CSV files: GL_Jan_2024.csv through GL_Dec_2024.csv in one folder.</p>
+        <ol class="steps">
+            <li>Get Data → From File → From Folder</li>
+            <li>Select folder containing CSV files</li>
+            <li>Combine → Combine & Transform</li>
+            <li>Power Query merges all files automatically</li>
+        </ol>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">If you received monthly bank statements as separate Excel files, how would you combine them in Power Query for year-end testing?</p>
+        <div class="hint"><strong>Hint:</strong> Use "From Folder" feature with consistent file naming.</div>
+    </div>
+</div>
+
+<!-- ==================== SECTION 3: BASIC TRANSFORMATIONS ==================== -->
+<div class="slide section-slide" id="transform">
+    <span class="section-number">03</span>
+    <h2>Basic Transformations</h2>
+    <p>Filtering, Sorting, Removing Columns, Changing Types</p>
+</div>
+
+<div class="slide">
+    <h2>Filtering Data for Audit Testing</h2>
+    
+    <h3>Filter High-Value Transactions</h3>
+    <ol class="steps">
+        <li>Select "debit" column</li>
+        <li>Transform → Filter → Greater Than</li>
+        <li>Enter: 200000 (KES)</li>
+        <li>Click OK</li>
+    </ol>
+
+    <div class="formula-box">
+        <span class="syntax">M Code Generated:</span>
+        <span class="example">= Table.SelectRows(#"Changed Type", each [debit] > 200000)</span>
+        <span class="result">Filters to show only debit > 200,000 transactions</span>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Multiple Condition Filter</h5>
+        <p class="scenario">Filter for weekend postings AND high-value transactions.</p>
+        <div class="formula-box">
+            <span class="syntax">Add Custom Column: WeekendFlag = Date.DayOfWeek([posting_date]) >= 5</span>
+            <span class="example">Then filter: [WeekendFlag] = true and [debit] > 150000</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Filter General_Ledger to show only:</p>
+        <ul>
+            <li>Transactions in "Academics" department</li>
+            <li>Payment method "Cash" or "Mobile Money"</li>
+            <li>Amount > 50,000</li>
+        </ul>
+        <p><em>How many transactions meet all criteria?</em></p>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Column Operations</h2>
+    
+    <h3>Essential Column Operations for Auditors</h3>
+    <table class="data-table">
+        <thead><tr><th>Operation</th><th>Location</th><th>Audit Use</th></tr></thead>
+        <tbody>
+            <tr><td>Remove Columns</td><td>Right-click column → Remove</td><td>Keep only relevant audit data</td></tr>
+            <tr><td>Change Type</td><td>Data type icon in header</td><td>Ensure correct calculations</td></tr>
+            <tr><td>Rename Columns</td><td>Double-click header</td><td>Standardize naming</td></tr>
+            <tr><td>Move Columns</td><td>Drag and drop</td><td>Logical order for review</td></tr>
+            <tr><td>Duplicate Column</td><td>Right-click → Duplicate Column</td><td>Preserve original while transforming</td></tr>
+        </tbody>
+    </table>
+
+    <div class="powerquery-step">
+        <h4>Critical: Data Types</h4>
+        <p><strong>Decimal Number:</strong> debit, credit columns<br>
+        <strong>Date:</strong> date, posting_date columns<br>
+        <strong>Text:</strong> account, department, vendor_name<br>
+        <strong>Whole Number:</strong> tx_id (if numeric)</p>
+        <p><strong>Wrong types cause calculation errors!</strong></p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">In General_Ledger query:</p>
+        <ol>
+            <li>Remove "reference" and "description" columns</li>
+            <li>Ensure "debit" and "credit" are Decimal Number type</li>
+            <li>Rename "tx_id" to "Transaction_ID"</li>
+            <li>Move "fraud_flag" column to position 3</li>
+        </ol>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Sorting and Aggregating</h2>
+    
+    <h3>Sort Transactions for Review</h3>
+    <ol class="steps">
+        <li>Select "date" column</li>
+        <li>Transform → Sort → Ascending</li>
+        <li>Add secondary sort: Select "debit" → Sort Descending</li>
+    </ol>
+
+    <div class="formula-box">
+        <span class="syntax">M Code for Multi-level Sort:</span>
+        <span class="example">= Table.Sort(#"Previous Step",{{"date", Order.Ascending}, {"debit", Order.Descending}})</span>
+    </div>
+
+    <h3>Grouping for Summary Analysis</h3>
+    <ol class="steps">
+        <li>Transform → Group By</li>
+        <li>Group by: "account"</li>
+        <li>New column name: "Total_Debits"</li>
+        <li>Operation: Sum, Column: "debit"</li>
+    </ol>
+
+    <div class="example-box">
+        <h5>Example: Departmental Expense Summary</h5>
+        <p class="scenario">Create summary of expenses by department for management reporting.</p>
+        <div class="formula-box">
+            <span class="syntax">Group by: "department"</span>
+            <span class="example">Add aggregations: Sum of debit, Average of debit, Count of tx_id</span>
+            <span class="result">Quick departmental analysis for audit planning</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create a grouped summary showing:</p>
+        <ul>
+            <li>Group by: payment_method</li>
+            <li>Show: Count of transactions, Sum of debit, Average debit</li>
+            <li>Sort by Sum of debit descending</li>
+        </ul>
+        <p><em>Which payment method has the highest average transaction value?</em></p>
+    </div>
+</div>
+
+<!-- ==================== SECTION 4: DATA CLEANING ==================== -->
+<div class="slide section-slide" id="cleaning">
+    <span class="section-number">04</span>
+    <h2>Data Cleaning Techniques</h2>
+    <p>Handling Missing Values, Duplicates, Text Cleaning</p>
+</div>
+
+<div class="slide">
+    <h2>Handling Missing Data</h2>
+    
+    <h3>Audit Data Quality Issues</h3>
+    <div class="two-col">
+        <div>
+            <h4>Common Missing Data</h4>
+            <ul>
+                <li>Blank vendor names</li>
+                <li>Missing dates</li>
+                <li>Null amounts</li>
+                <li>Incomplete department codes</li>
+            </ul>
+        </div>
+        <div>
+            <h4>Power Query Solutions</h4>
+            <ul>
+                <li>Fill Down/Up</li>
+                <li>Replace Values</li>
+                <li>Remove Rows</li>
+                <li>Conditional Columns</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Flag Missing Vendor Names</h5>
+        <p class="scenario">For expense transactions (debit > 0), vendor_name should be populated.</p>
+        <ol class="steps">
+            <li>Add Column → Conditional Column</li>
+            <li>New column name: "Vendor_Status"</li>
+            <li>If [debit] > 0 and [vendor_name] is null → "MISSING VENDOR"</li>
+            <li>Else → "OK"</li>
+        </ol>
+        <div class="formula-box">
+            <span class="example">= Table.AddColumn(#"Previous Step", "Vendor_Status", each if [debit] > 0 and [vendor_name] = null then "MISSING VENDOR" else "OK")</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Clean the General_Ledger data:</p>
+        <ol>
+            <li>Count how many transactions have missing vendor_name</li>
+            <li>Fill down department where blank (assuming same as previous row)</li>
+            <li>Replace null in credit column with 0</li>
+            <li>Remove rows where tx_id is blank</li>
+        </ol>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Duplicate Detection</h2>
+    
+    <h3>Finding Duplicate Transactions</h3>
+    <div class="two-col">
+        <div>
+            <h4>Remove Duplicates</h4>
+            <p><strong>Use:</strong> When exact duplicates exist</p>
+            <ol class="steps">
+                <li>Select columns to check</li>
+                <li>Right-click → Remove Duplicates</li>
+                <li>Only first instance kept</li>
+            </ol>
+        </div>
+        <div>
+            <h4>Keep Duplicates</h4>
+            <p><strong>Use:</strong> For duplicate analysis</p>
+            <ol class="steps">
+                <li>Add index column first</li>
+                <li>Group by key columns</li>
+                <li>Count > 1 indicates duplicates</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Find Potential Double Payments</h5>
+        <p class="scenario">Look for transactions with same vendor, amount, and close dates.</p>
+        <div class="formula-box">
+            <span class="syntax">Group by: vendor_name, debit, date (rounded to month)</span>
+            <span class="example">Filter: Count > 1</span>
+            <span class="result">Shows potential duplicate payments for investigation</span>
+        </div>
+    </div>
+
+    <div class="audit-scenario">
+        <h4>Audit Application: Duplicate Payment Testing</h4>
+        <p>Create query to identify potential duplicate payments:</p>
+        <div class="formula-box">
+            <span class="syntax">1. Group by: vendor_name, amount, month(date)</span>
+            <span class="syntax">2. Filter: Count > 1</span>
+            <span class="syntax">3. Add vendor_type from Vendors table</span>
+            <span class="result">High-risk duplicates flagged for testing</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Identify potential duplicate transactions by:</p>
+        <ul>
+            <li>Same account</li>
+            <li>Same amount (±1%)</li>
+            <li>Within 7 days</li>
+            <li>Same department</li>
+        </ul>
+        <p><em>How many potential duplicates exist? What control weakness does this indicate?</em></p>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Text Cleaning Functions</h2>
+    
+    <div class="formula-grid">
+        <div class="formula-card">
+            <h4>Trim</h4>
+            <p class="purpose">Remove extra spaces</p>
+            <code>Text.Trim([vendor_name])</code>
+            <p>Standardize vendor names</p>
+        </div>
+        <div class="formula-card">
+            <h4>Clean</h4>
+            <p class="purpose">Remove non-printable chars</p>
+            <code>Text.Clean([description])</code>
+            <p>Clean imported text</p>
+        </div>
+        <div class="formula-card">
+            <h4>Proper</h4>
+            <p class="purpose">Title case</p>
+            <code>Text.Proper([account])</code>
+            <p>Standardize account names</p>
+        </div>
+        <div class="formula-card">
+            <h4>Replace</h4>
+            <p class="purpose">Find and replace</p>
+            <code>Text.Replace([department], "Acad", "Academics")</code>
+            <p>Fix abbreviations</p>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Standardize Department Names</h5>
+        <p class="scenario">Department column has variations: "Admin", "Administration", "ADMIN".</p>
+        <div class="formula-box">
+            <span class="syntax">Transform department column:</span>
+            <span class="example">= Table.TransformColumns(#"Previous Step", {{"department", each Text.Proper(Text.Trim(_)), type text}})</span>
+            <span class="example">Then replace: "Admin" → "Administration"</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Clean the entered_by_email column:</p>
+        <ol>
+            <li>Extract username before "@"</li>
+            <li>Convert to lowercase</li>
+            <li>Remove any spaces</li>
+            <li>Replace "john.doe" with "johndoe"</li>
+        </ol>
+        <p><em>Why is standardizing user IDs important for audit analysis?</em></p>
+    </div>
+</div>
+
+<!-- ==================== SECTION 5: COMBINING DATA ==================== -->
+<div class="slide section-slide" id="combine">
+    <span class="section-number">05</span>
+    <h2>Combining Data Sources</h2>
+    <p>Merging, Appending, Fuzzy Matching</p>
+</div>
+
+<div class="slide">
+    <h2>Merging Queries (Like VLOOKUP)</h2>
+    
+    <h3>Merge General_Ledger with Chart_of_Accounts</h3>
+    <ol class="steps">
+        <li>In General_Ledger query: Home → Merge Queries</li>
+        <li>Select Chart_of_Accounts query</li>
+        <li>Match: General_Ledger[account] = Chart_of_Accounts[account_name]</li>
+        <li>Join Kind: Left Outer (all from first, matching from second)</li>
+        <li>Expand: Select account_type column</li>
+    </ol>
+
+    <div class="formula-box">
+        <span class="syntax">M Code for Merge:</span>
+        <span class="example">= Table.NestedJoin(#"GL", {"account"}, #"COA", {"account_name"}, "COA", JoinKind.LeftOuter)</span>
+        <span class="example">= Table.ExpandTableColumn(#"Merged", "COA", {"account_type"}, {"account_type"})</span>
+    </div>
+
+    <div class="powerquery-step">
+        <h4>Join Types for Auditors</h4>
+        <p><strong>Left Outer:</strong> All GL transactions + matching COA (most common)<br>
+        <strong>Inner:</strong> Only transactions with valid accounts<br>
+        <strong>Full Outer:</strong> All from both (shows unmapped accounts)<br>
+        <strong>Left Anti:</strong> Transactions WITHOUT valid accounts (control testing!)</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Merge General_Ledger with Vendors table to get vendor_type:</p>
+        <ol>
+            <li>Use Left Outer join on vendor_name</li>
+            <li>Expand vendor_type column</li>
+            <li>Use Left Anti join to find transactions with vendors not in master list</li>
+            <li>Count how many transactions have "UNKNOWN VENDOR"</li>
+        </ol>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Appending Queries (Union)</h2>
+    
+    <h3>Combine Multiple Periods</h3>
+    <div class="two-col">
+        <div>
+            <h4>Append Queries</h4>
+            <p><strong>Use:</strong> Combine similar tables</p>
+            <ol class="steps">
+                <li>Home → Append Queries</li>
+                <li>Select two or more queries</li>
+                <li>Columns auto-aligned by name</li>
+            </ol>
+        </div>
+        <div>
+            <h4>Audit Applications</h4>
+            <ul>
+                <li>Monthly GL files</li>
+                <li>Multiple bank accounts</li>
+                <li>Subsidiary ledgers</li>
+                <li>Previous year comparatives</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Create YTD General Ledger</h5>
+        <p class="scenario">You have monthly GL files: GL_Jan, GL_Feb, ..., GL_Dec.</p>
+        <ol class="steps">
+            <li>Create separate queries for each month</li>
+            <li>Create new "YTD_GL" query</li>
+            <li>Append all monthly queries</li>
+            <li>Add Year and Month columns from date</li>
+        </ol>
+    </div>
+
+    <div class="warning-box">
+        <h4>Column Alignment Warning</h4>
+        <p>Append works best when all tables have SAME COLUMN NAMES and DATA TYPES. Use "Use First Query as Template" to standardize.</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create a query that combines:</p>
+        <ul>
+            <li>High-value transactions (>200,000)</li>
+            <li>Flagged transactions (fraud_flag = "Review")</li>
+            <li>Weekend postings</li>
+        </ul>
+        <p><em>Add a "Risk_Type" column to identify source of each record.</em></p>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Fuzzy Matching for Audit</h2>
+    
+    <div class="audit-scenario">
+        <h4>The Auditor's Challenge</h4>
+        <p>Vendor names don't match exactly:<br>
+        <strong>Master:</strong> "Microsoft Corporation"<br>
+        <strong>GL:</strong> "Microsoft Corp.", "MSFT", "Microsoft"<br>
+        <strong>Result:</strong> False "unknown vendor" findings</p>
+    </div>
+
+    <h3>Fuzzy Merge Steps</h3>
+    <ol class="steps">
+        <li>Merge queries as usual</li>
+        <li>Click "Fuzzy matching" checkbox</li>
+        <li>Set similarity threshold (0.8 = 80% similar)</li>
+        <li>Optional: Ignore case, punctuation</li>
+    </ol>
+
+    <div class="example-box">
+        <h5>Example: Match Vendor Names</h5>
+        <p class="scenario">Match GL vendor names to master vendor list with variations.</p>
+        <div class="formula-box">
+            <span class="syntax">Merge with fuzzy matching:</span>
+            <span class="example">Similarity threshold: 0.85</span>
+            <span class="example">Ignore case: true, Ignore punctuation: true</span>
+            <span class="result">"KENYA POWER" matches "Kenya Power Ltd"</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Use fuzzy matching to link department names:</p>
+        <ol>
+            <li>General_Ledger has: "Acad", "Academic", "Academics Dept"</li>
+            <li>Departments master has: "Academics"</li>
+            <li>Test thresholds: 0.7, 0.8, 0.9</li>
+            <li>Which threshold gives best results without false matches?</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ==================== SECTION 6: ADVANCED TRANSFORMATIONS ==================== -->
+<div class="slide section-slide" id="advanced">
+    <span class="section-number">06</span>
+    <h2>Advanced Transformations</h2>
+    <p>Custom Columns, Conditional Logic, Pivoting</p>
+</div>
+
+<div class="slide">
+    <h2>Custom Columns with M Language</h2>
+    
+    <h3>Basic M Syntax</h3>
+    <div class="formula-grid">
+        <div class="formula-card">
+            <h4>Column Reference</h4>
+            <code>[column_name]</code>
+            <p>Access column value</p>
+        </div>
+        <div class="formula-card">
+            <h4>If-Then-Else</h4>
+            <code>if [debit] > 200000 then "High" else "Normal"</code>
+            <p>Conditional logic</p>
+        </div>
+        <div class="formula-card">
+            <h4>Date Functions</h4>
+            <code>Date.DayOfWeek([date])</code>
+            <p>Get weekday (0=Sun)</p>
+        </div>
+        <div class="formula-card">
+            <h4>Text Functions</h4>
+            <code>Text.Start([account], 4)</code>
+            <p>First 4 characters</p>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Risk Scoring Column</h5>
+        <p class="scenario">Create risk score: 2 points if flagged review, 1 point if >200K, 1 point if weekend.</p>
+        <div class="formula-box">
+            <span class="syntax">Add Custom Column:</span>
+            <span class="example">Risk_Score = (if [fraud_flag] = "Review" then 2 else 0) + 
+                          (if [debit] > 200000 then 1 else 0) + 
+                          (if Date.DayOfWeek([posting_date]) >= 5 then 1 else 0)</span>
+            <span class="result">Scores 0-4 for risk-based sampling</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create custom columns for:</p>
+        <ol>
+            <li>Posting delay (posting_date - date) in days</li>
+            <li>Transaction type: "Income" if credit>0, "Expense" if debit>0, "Adjustment" if both 0</li>
+            <li>Month-Year from date: "Jan-2024" format</li>
+            <li>First digit of amount for Benford's Law analysis</li>
+        </ol>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Conditional Columns & Logic</h2>
+    
+    <h3>GUI vs M Code Approach</h3>
+    <table class="comparison-table">
+        <thead><tr><th>Method</th><th>When to Use</th><th>Example</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>Conditional Column</strong><br>(GUI)</td>
+                <td class="better">Simple if-then logic<br>Easy for beginners<br>Quick setup</td>
+                <td>If [amount] > 100000 then "High" else "Low"</td>
+            </tr>
+            <tr>
+                <td><strong>Custom Column</strong><br>(M Code)</td>
+                <td class="better">Complex logic<br>Multiple conditions<br>Need functions</td>
+                <td>if [dept]="Admin" and [amount]>50000 then "Review" else "OK"</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="example-box">
+        <h5>Example: Multi-Level Risk Classification</h5>
+        <p class="scenario">Classify transactions: "Critical" if >500K, "High" if >200K, "Medium" if >100K, "Low" otherwise.</p>
+        <div class="formula-box">
+            <span class="syntax">Using Conditional Column GUI:</span>
+            <span class="example">1. If debit > 500000 → "Critical"<br>2. Else if debit > 200000 → "High"<br>3. Else if debit > 100000 → "Medium"<br>4. Else → "Low"</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create a "Materiality_Flag" column:</p>
+        <ul>
+            <li>"Material" if >200,000</li>
+            <li>"Significant" if >50,000</li>
+            <li>"Immaterial" if <=50,000</li>
+            <li>BUT if account is "Salaries & Wages", use 100,000 as threshold</li>
+        </ul>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Pivoting and Unpivoting</h2>
+    
+    <h3>Pivot for Summary Reports</h3>
+    <div class="two-col">
+        <div>
+            <h4>Pivot Columns</h4>
+            <p><strong>Use:</strong> Create cross-tab reports</p>
+            <p>Transform → Pivot Column</p>
+            <p>Values Column: debit<br>
+            Aggregate Function: Sum</p>
+        </div>
+        <div>
+            <h4>Unpivot Columns</h4>
+            <p><strong>Use:</strong> Normalize wide data</p>
+            <p>Select columns → Transform → Unpivot</p>
+            <p>Creates Attribute-Value pairs</p>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Department × Account Matrix</h5>
+        <p class="scenario">Create summary table: Departments as rows, Accounts as columns, Sum of debit as values.</p>
+        <ol class="steps">
+            <li>Group by department and account (sum debit)</li>
+            <li>Pivot Column: account column</li>
+            <li>Values Column: debit sum</li>
+            <li>Aggregate Function: Sum</li>
+        </ol>
+        <div class="formula-box">
+            <span class="result">Creates matrix for analytical procedures</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create a pivot table showing:</p>
+        <ul>
+            <li>Rows: payment_method</li>
+            <li>Columns: fraud_flag</li>
+            <li>Values: Count of transactions</li>
+            <li>Add percentage of row total</li>
+        </ul>
+        <p><em>Which payment method has highest percentage of "Review" flags?</em></p>
+    </div>
+</div>
+
+<!-- ==================== SECTION 7: PARAMETERS & FUNCTIONS ==================== -->
+<div class="slide section-slide" id="parameters">
+    <span class="section-number">07</span>
+    <h2>Parameters & Custom Functions</h2>
+    <p>Dynamic Queries, Reusable Functions</p>
+</div>
+
+<div class="slide">
+    <h2>Parameters for Dynamic Filtering</h2>
+    
+    <h3>Create Audit Threshold Parameter</h3>
+    <ol class="steps">
+        <li>Home → Manage Parameters → New Parameter</li>
+        <li>Name: "HighValueThreshold"</li>
+        <li>Type: Decimal Number</li>
+        <li>Current Value: 200000</li>
+        <li>Suggested Values: List (100000, 200000, 500000)</li>
+    </ol>
+
+    <div class="example-box">
+        <h5>Example: Dynamic High-Value Filter</h5>
+        <p class="scenario">Filter transactions above parameter value, easily adjustable for different audits.</p>
+        <div class="formula-box">
+            <span class="syntax">In Filter step on debit column:</span>
+            <span class="example">Replace 200000 with Parameter</span>
+            <span class="example">M Code: = Table.SelectRows(#"Previous Step", each [debit] > HighValueThreshold)</span>
+        </div>
+    </div>
+
+    <div class="powerquery-step">
+        <h4>Audit Application: Materiality Parameters</h4>
+        <p>Create parameters for:<br>
+        <strong>Materiality:</strong> Overall audit materiality<br>
+        <strong>Performance Materiality:</strong> 50-75% of materiality<br>
+        <strong>Trivial:</strong> Clearly trivial threshold<br>
+        Update once, all queries adjust automatically.</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create parameters for:</p>
+        <ol>
+            <li>StartDate and EndDate (for period filtering)</li>
+            <li>RiskThreshold (1-5 score for testing)</li>
+            <li>DepartmentFilter (dropdown of departments)</li>
+        </ol>
+        <p><em>Modify General_Ledger query to use these parameters.</em></p>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Custom Functions for Audit Procedures</h2>
+    
+    <h3>Create Reusable Audit Functions</h3>
+    <div class="two-col">
+        <div>
+            <h4>Function: Weekend Check</h4>
+            <p>Checks if date is weekend</p>
+            <div class="formula-box">
+                <span class="example">(date as date) as logical =><br>  Date.DayOfWeek(date) >= 5</span>
+            </div>
+        </div>
+        <div>
+            <h4>Function: Risk Score</h4>
+            <p>Calculates risk score</p>
+            <div class="formula-box">
+                <span class="example">(amount as number, flag as text, date as date) as number =><br>  (if flag="Review" then 2 else 0) +<br>  (if amount>200000 then 1 else 0) +<br>  (if Date.DayOfWeek(date)>=5 then 1 else 0)</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Create and Use Function</h5>
+        <p class="scenario">Create function to extract username from email, use in multiple queries.</p>
+        <ol class="steps">
+            <li>Right-click query → Create Function</li>
+            <li>Name: fnExtractUsername</li>
+            <li>Parameter: email (type text)</li>
+            <li>Body: Text.BeforeDelimiter(email, "@")</li>
+            <li>Invoke: Add Column → Invoke Custom Function</li>
+        </ol>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create a custom function that:</p>
+        <ul>
+            <li>Takes amount and account as inputs</li>
+            <li>Returns "Material" if amount > threshold based on account type</li>
+            <li>Different thresholds for Revenue, Expense, Asset accounts</li>
+            <li>Apply to General_Ledger transactions</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ==================== SECTION 8: AUDIT APPLICATIONS ==================== -->
+<div class="slide section-slide" id="audit">
+    <span class="section-number">08</span>
+    <h2>Audit-Specific Applications</h2>
+    <p>Complete Audit Procedures in Power Query</p>
+</div>
+
+<div class="slide">
+    <h2>Journal Entry Testing Automation</h2>
+    
+    <h3>Complete JE Testing Workflow</h3>
+    <ol class="steps">
+        <li><strong>Extract:</strong> Import GL and master data</li>
+        <li><strong>Transform:</strong> Clean, merge, add risk indicators</li>
+        <li><strong>Analyze:</strong> Apply audit criteria</li>
+        <li><strong>Sample:</strong> Select items for testing</li>
+        <li><strong>Export:</strong> Create testing workpapers</li>
+    </ol>
+
+    <div class="example-box">
+        <h5>Example: High-Risk Journal Entry Report</h5>
+        <p class="scenario">Automated report of transactions meeting risk criteria.</p>
+        <table class="data-table">
+            <thead><tr><th>Step</th><th>Power Query Action</th><th>Audit Purpose</th></tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Import GL, COA, Vendors</td><td>Gather complete data</td></tr>
+                <tr><td>2</td><td>Merge for account/vendor types</td><td>Classification testing</td></tr>
+                <tr><td>3</td><td>Add risk score column</td><td>Risk assessment</td></tr>
+                <tr><td>4</td><td>Filter score ≥ 3</td><td>Focus on high risk</td></tr>
+                <tr><td>5</td><td>Add testing columns</td><td>Workpaper preparation</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Build a complete journal entry testing query:</p>
+        <ol>
+            <li>Import GL, COA, Vendors, Departments</li>
+            <li>Merge all reference data</li>
+            <li>Add risk indicators (weekend, high-value, missing vendor, etc.)</li>
+            <li>Calculate composite risk score</li>
+            <li>Export top 50 highest risk for testing</li>
+        </ol>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Data Analytics for Fraud Detection</h2>
+    
+    <h3>Benford's Law Analysis in Power Query</h3>
+    <ol class="steps">
+        <li>Extract first digit of amounts</li>
+        <li>Count frequency of digits 1-9</li>
+        <li>Calculate expected frequency</li>
+        <li>Flag significant deviations</li>
+    </ol>
+
+    <div class="formula-box">
+        <span class="syntax">First Digit Formula:</span>
+        <span class="example">FirstDigit = Number.ToText(Number.IntegerDivide([debit], Number.Power(10, Number.RoundDown(Number.Log10([debit]), 0))))</span>
+        <span class="example">Benford Distribution: {30.1%, 17.6%, 12.5%, 9.7%, 7.9%, 6.7%, 5.8%, 5.1%, 4.6%}</span>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Round Number Analysis</h5>
+        <p class="scenario">Detect transactions at round numbers (potential estimates).</p>
+        <div class="formula-box">
+            <span class="syntax">Add column: IsRoundNumber</span>
+            <span class="example">= Number.Mod([debit], 1000) = 0</span>
+            <span class="example">Filter: IsRoundNumber = true and [debit] > 10000</span>
+            <span class="result">Flags potential estimated or fabricated amounts</span>
+        </div>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Create fraud detection analytics:</p>
+        <ul>
+            <li>Benford's Law analysis on debit amounts</li>
+            <li>Round number detection (>10,000)</li>
+            <li>Even amount detection (mod 2 = 0)</li>
+            <li>Same-amount transactions within short period</li>
+            <li>Export all flagged items for investigation</li>
+        </ul>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Substantive Testing Automation</h2>
+    
+    <h3>Automated Account Reconciliation</h3>
+    <div class="two-col">
+        <div>
+            <h4>Balance Testing</h4>
+            <ol class="steps">
+                <li>Import trial balance</li>
+                <li>Import GL detail</li>
+                <li>Group GL by account</li>
+                <li>Compare to TB amounts</li>
+                <li>Flag differences > tolerance</li>
+            </ol>
+        </div>
+        <div>
+            <h4>Aging Analysis</h4>
+            <ol class="steps">
+                <li>Calculate days outstanding</li>
+                <li>Categorize: Current, 30, 60, 90+</li>
+                <li>Sum by aging category</li>
+                <li>Compare to previous period</li>
+            </ol>
+        </div>
+    </div>
+
+    <div class="example-box">
+        <h5>Example: Automated Payroll Testing</h5>
+        <p class="scenario">Test payroll expenses for unusual patterns.</p>
+        <table class="data-table">
+            <thead><tr><th>Test</th><th>Power Query Logic</th><th>Audit Assertion</th></tr></thead>
+            <tbody>
+                <tr><td>Duplicate payments</td><td>Group by employee, amount, date (±3 days)</td><td>Occurrence</td></tr>
+                <tr><td>Salary increases</td><td>Month-over-month change > 20%</td><td>Accuracy</td></tr>
+                <tr><td>Terminated employees</td><td>Payments after termination date</td><td>Existence</td></tr>
+                <tr><td>Round numbers</td><td>Salary mod 1000 = 0</td><td>Valuation</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Build accounts payable testing:</p>
+        <ol>
+            <li>Calculate days between invoice date and payment</li>
+            <li>Flag payments > 60 days for review</li>
+            <li>Identify early payments (<7 days) for potential fraud</li>
+            <li>Match payments to purchase orders (fuzzy match)</li>
+            <li>Export exceptions for detailed testing</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ==================== SECTION 9: BEST PRACTICES ==================== -->
+<div class="slide section-slide" id="best">
+    <span class="section-number">09</span>
+    <h2>Power Query Best Practices for Auditors</h2>
+    <p>Performance, Documentation, Maintenance</p>
+</div>
+
+<div class="slide">
+    <h2>Performance Optimization</h2>
+    
+    <h3>Query Performance Tips</h3>
+    <table class="data-table">
+        <thead><tr><th>Issue</th><th>Solution</th><th>Impact</th></tr></thead>
+        <tbody>
+            <tr><td>Slow refresh</td><td>Filter early, remove unnecessary columns</td><td>10x faster</td></tr>
+            <tr><td>Memory errors</td><td>Use query folding (database sources)</td><td>Process on server</td></tr>
+            <tr><td>Complex merges</td><td>Merge smaller tables first</td><td>Reduces memory</td></tr>
+            <tr><td>Many steps</td><td>Combine similar transformations</td><td>Simpler maintenance</td></tr>
+        </tbody>
+    </table>
+
+    <div class="tip-box">
+        <h4>Filter Early Principle</h4>
+        <p><strong>Do this:</strong> Filter → Remove columns → Transform<br>
+        <strong>Not this:</strong> Transform everything → Filter at end<br>
+        <strong>Why:</strong> Reduces data volume early in process</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Optimize the General_Ledger query:</p>
+        <ol>
+            <li>Move filter step (date range) to position 3</li>
+            <li>Remove unused columns early</li>
+            <li>Change data types before transformations</li>
+            <li>Combine multiple Replace Value steps</li>
+            <li>Test refresh time before/after</li>
+        </ol>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Documentation and Audit Trail</h2>
+    
+    <h3>Creating Audit-Friendly Queries</h3>
+    <ol class="steps">
+        <li><strong>Descriptive Names:</strong> "GL_HighRisk_JEs" not "Query1"</li>
+        <li><strong>Step Comments:</strong> Add descriptions for complex steps</li>
+        <li><strong>Parameter Documentation:</strong> Document purpose and source</li>
+        <li><strong>Change Log:</strong> Track modifications with dates</li>
+        <li><strong>Testing Evidence:</strong> Save sample outputs</li>
+    </ol>
+
+    <div class="example-box">
+        <h5>Example: Query Properties Documentation</h5>
+        <div class="formula-box">
+            <span class="syntax">Query Name: GL_Audit_HighRisk_Transactions</span>
+            <span class="example">Description: Extracts high-risk journal entries based on audit criteria</span>
+            <span class="example">Author: Audit Team</span>
+            <span class="example">Created: 2024-01-15 | Last Modified: 2024-03-20</span>
+            <span class="example">Parameters: HighValueThreshold=200000, ReviewPeriod="2024"</span>
+        </div>
+    </div>
+
+    <div class="audit-scenario">
+        <h4>Audit Evidence Requirements</h4>
+        <p>For critical audit procedures using Power Query:<br>
+        1. Save .pbix or .xlsx with queries<br>
+        2. Export M code to text file<br>
+        3. Document parameter settings<br>
+        4. Save sample output as PDF<br>
+        5. Include in audit workpapers</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">Document your main audit query:</p>
+        <ol>
+            <li>Add meaningful query name and description</li>
+            <li>Add step comments for 3 most complex transformations</li>
+            <li>Create a "Documentation" worksheet with parameter explanations</li>
+            <li>Export M code to a text file</li>
+            <li>Save a sample output (first 100 rows) as CSV</li>
+        </ol>
+    </div>
+</div>
+
+<!-- ==================== SECTION 10: POWER QUERY VS FORMULAS ==================== -->
+<div class="slide section-slide" id="compare">
+    <span class="section-number">10</span>
+    <h2>Power Query vs Excel Formulas</h2>
+    <p>When to Use Each Tool</p>
+</div>
+
+<div class="slide">
+    <h2>Comparison Guide for Auditors</h2>
+    
+    <table class="comparison-table">
+        <thead>
+            <tr>
+                <th>Scenario</th>
+                <th>Use Power Query</th>
+                <th>Use Excel Formulas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Data Import/Cleaning</strong></td>
+                <td class="better">✅ Multiple files, messy data, regular refreshes</td>
+                <td class="worse">❌ One-time, simple cleanup</td>
+            </tr>
+            <tr>
+                <td><strong>Large Datasets</strong></td>
+                <td class="better">✅ 100,000+ rows, memory efficient</td>
+                <td class="worse">❌ Slows down Excel, calculation delays</td>
+            </tr>
+            <tr>
+                <td><strong>Repeatable Processes</strong></td>
+                <td class="better">✅ Monthly audits, same steps each time</td>
+                <td class="worse">❌ One-off analysis</td>
+            </tr>
+            <tr>
+                <td><strong>Complex Transformations</strong></td>
+                <td class="better">✅ Pivoting, merging, splitting columns</td>
+                <td class="worse">❌ Simple calculations</td>
+            </tr>
+            <tr>
+                <td><strong>Audit Trail Needed</strong></td>
+                <td class="better">✅ Every step recorded in M code</td>
+                <td class="worse">❌ Formulas can be overwritten</td>
+            </tr>
+            <tr>
+                <td><strong>Interactive Analysis</strong></td>
+                <td class="worse">❌ Static output until refreshed</td>
+                <td class="better">✅ Live calculations, what-if analysis</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="tip-box">
+        <h4>Hybrid Approach</h4>
+        <p><strong>Best Practice:</strong> Use Power Query for data preparation, Excel formulas for analysis.<br>
+        <strong>Workflow:</strong> PQ imports/cleans → Load to Excel → Formulas analyze → PivotTables summarize<br>
+        <strong>Audit Benefit:</strong> Clear separation: ETL (evidence) vs Analysis (judgment)</p>
+    </div>
+
+    <div class="exercise-box">
+        <h4>📝 Student Exercise</h4>
+        <p class="prompt">For each audit task, decide Power Query or Excel formulas:</p>
+        <ol>
+            <li>Combining 12 monthly bank statement files</li>
+            <li>Calculating financial ratios on cleaned data</li>
+            <li>Identifying duplicate payments across vendors</li>
+            <li>Creating dynamic dashboard with slicers</li>
+            <li>Standardizing department names from 5 sources</li>
+        </ol>
+    </div>
+</div>
+
+<!-- SUMMARY AND NEXT STEPS -->
+<div class="slide title-slide">
+    <h1>Power Query Training Complete!</h1>
+    <p class="subtitle">You can now automate audit data preparation and analysis</p>
+    <div class="workbook-info">
+        <h3>✅ Skills Acquired</h3>
+        <p>• Import and clean audit data automatically</p>
+        <p>• Merge multiple data sources for completeness testing</p>
+        <p>• Create reusable audit procedures</p>
+        <p>• Build fraud detection analytics</p>
+        <p>• Document transformations for audit trail</p>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>Quick Reference: Power Query for Common Audit Tasks</h2>
+    
+    <div class="formula-grid">
+        <div class="formula-card">
+            <h4>Import Monthly Files</h4>
+            <p>Get Data → From Folder → Combine</p>
+            <p>Creates YTD dataset automatically</p>
+        </div>
+        <div class="formula-card">
+            <h4>Clean Vendor Names</h4>
+            <p>Trim, Proper, Replace values</p>
+            <p>Standardize for matching</p>
+        </div>
+        <div class="formula-card">
+            <h4>Merge with Master Data</h4>
+            <p>Merge queries → Left Outer join</p>
+            <p>Add account/vendor types</p>
+        </div>
+        <div class="formula-card">
+            <h4>Filter High Risk</h4>
+            <p>Filter on multiple conditions</p>
+            <p>Create risk score column</p>
+        </div>
+    </div>
+
+    <h3>Next Steps for Implementation</h3>
+    <ol class="steps">
+        <li><strong>Start Simple:</strong> Pick one repetitive cleanup task</li>
+        <li><strong>Build Gradually:</strong> Add complexity over time</li>
+        <li><strong>Document:</strong> Keep notes of each query's purpose</li>
+        <li><strong>Share:</strong> Create team library of audit queries</li>
+        <li><strong>Maintain:</strong> Review and update quarterly</li>
+    </ol>
+</div>
+
+</div>
+
+<script>
+    // Simple script to add print functionality
+    document.addEventListener('keydown', function(e) {
+        if (e.ctrlKey && e.key === 'p') {
+            alert('For best printing results, use Chrome and select "Save as PDF" as destination.');
+        }
+    });
+</script>
+</body>
+</html>
